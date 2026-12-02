@@ -28,23 +28,6 @@
   --mark:#FFC93C; --mark-ink:#6B4A00;
   --maxw:74ch;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --ground:#151515; --surface:#212121; --surface-2:#1C1C1C;
-    --ink:#F4F4F2; --ink-2:#C9C9C6; --muted:#8E8E8A;
-    --rule:#343434; --rule-2:#282828;
-    --app-bg:#10161E; --app-ink:#DDE4EB; --app-rule:#2B3542; --app-muted:#7D8A99;
-    --ring:#9DFF00; --acc:#9DFF00; --neon:#9DFF00; --ok:#4FC183; --warn:#E9974A; --stop:#F0736A;
-  }
-}
-:root[data-theme="dark"]{
-  --ground:#151515; --surface:#212121; --surface-2:#1C1C1C;
-  --ink:#F4F4F2; --ink-2:#C9C9C6; --muted:#8E8E8A;
-  --rule:#343434; --rule-2:#282828;
-  --app-bg:#10161E; --app-ink:#DDE4EB; --app-rule:#2B3542; --app-muted:#7D8A99;
-  --ring:#9DFF00; --acc:#9DFF00; --neon:#9DFF00; --ok:#4FC183; --warn:#E9974A; --stop:#F0736A;
-}
-
 *{box-sizing:border-box}
 a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1.5px;text-decoration-color:var(--muted)}
 a:hover{text-decoration-color:var(--ink);background:var(--card-2)}
@@ -180,27 +163,15 @@ footer{max-width:var(--maxw);color:var(--muted);font-size:13.4px;padding-top:8px
 @media print{.sidenav,.topbar{display:none}.wrap{grid-template-columns:1fr}}
 /* planaria-look:start (master copy: web/planaria-look.css; build-web.sh fails if a guide's copy differs) */
 /* Planaria website look, Dec 2026: Outfit, navy #0F151F, green #3FE600 for focus only.
-   Overrides the older black-and-neon guide styles above it; the layout of each guide is unchanged. */
+   Overrides the older black-and-neon guide styles above it; the layout of each guide is unchanged.
+   Always light, on white, even when the computer or GoodDay is in dark mode (Joshua, 2 Dec 2026):
+   the guides have no dark mode, so don't add one back. */
 :root{
   --ground:#FFFFFF; --paper:#FFFFFF; --surface:#FFFFFF; --card:#FFFFFF; --surface-2:#F7F7F7; --card-2:#F7F7F7;
   --ink:#0F151F; --ink-2:#3a414d; --muted:#5d6470; --rule:#D9DCE1; --rule-2:#E9EBEE;
   --acc:#0F151F; --acc-2:#3a414d; --acc-soft:#E8EDF5; --neon:#3FE600; --ring:#0F151F;
   --navy:#0F151F; --green:#3FE600;
-  color-scheme:light;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --ground:#080E17; --paper:#080E17; --surface:#0F151F; --card:#0F151F; --surface-2:#131B27; --card-2:#131B27;
-    --ink:#F2F4F7; --ink-2:#c9ced6; --muted:#9aa2ae; --rule:#26303f; --rule-2:#1c2533;
-    --acc:#F2F4F7; --acc-2:#c9ced6; --acc-soft:#1a2536; --neon:#3FE600; --ring:#3FE600;
-    color-scheme:dark; /* dark scrollbars and form controls, so no white bars on the dark page */
-  }
-}
-:root[data-theme="dark"]{
-  --ground:#080E17; --paper:#080E17; --surface:#0F151F; --card:#0F151F; --surface-2:#131B27; --card-2:#131B27;
-  --ink:#F2F4F7; --ink-2:#c9ced6; --muted:#9aa2ae; --rule:#26303f; --rule-2:#1c2533;
-  --acc:#F2F4F7; --acc-2:#c9ced6; --acc-soft:#1a2536; --neon:#3FE600; --ring:#3FE600;
-  color-scheme:dark;
+  color-scheme:light; /* light scrollbars and form controls too */
 }
 
 /* type: Outfit everywhere, a plain monospace only for field names, file names and code */
